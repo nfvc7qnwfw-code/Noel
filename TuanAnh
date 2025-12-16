@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noel 🎄</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0a2a43, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+    touch-action: none;
+    font-family: sans-serif;
+}
+
+/* ❄️ Tuyết */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    user-select: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* 🎄 Cây */
+.tree {
+    position: relative;
+    width: 200px;
+    height: 320px;
+    transform-style: preserve-3d;
+}
+
+/* ⭐ Sao */
+.star {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    color: gold;
+    text-shadow: 0 0 15px gold;
+}
+
+/* 💬 Chữ */
+.message {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(40px);
+    text-align: center;
+    pointer-events: none;
+}
+
+.message div {
+    animation: glow 3s ease-in-out infinite;
+}
+
+.message div:first-child {
+    font-size: 16px;
+    color: #ffd6e7;
+}
+
+.message div:last-child {
+    font-size: 14px;
+    color: #cce7ff;
+    animation-delay: 1.5s;
+}
+
+@keyframes glow {
+    0%,100% { opacity: 0.6; text-shadow: 0 0 4px rgba(255,255,255,0.4); }
+    50% { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.9); }
+}
+
+/* ❤️ Tim */
+.hearts {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(45px);
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: #ff7aa2;
+    font-size: 14px;
+    animation: floatUp 4s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+    30% { opacity: 0.8; }
+    100% { transform: translateY(-40px) scale(1.2); opacity: 0; }
+}
+
+/* 🌲 Lá */
+.layer {
+    position: absolute;
+    left: 50%;
+    transform-style: preserve-3d;
+}
+
+.layer span {
+    position: absolute;
+    left: -100px;
+    width: 200px;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 80px solid #0f8f3a;
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(35px);
+}
+
+/* 🪵 Thân */
+.trunk {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    width: 30px;
+    height: 80px;
+    background: #6b3e26;
+    transform: translateX(-50%);
+}
+
+/* 👆 Gợi ý */
+#hint {
+    position: fixed;
+    top: 20px;
+    color: white;
+    font-size: 14px;
+    opacity: 0.8;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%,100% {opacity: 0.3;}
+    50% {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hint">👆 Chạm để bật nhạc</div>
+
+<div class="tree" id="tree">
+    <div class="star">★</div>
+
+    <div class="message">
+        <div>tớ nhớ cậu</div>
+        <div>tớ xin lỗi cậu</div>
+    </div>
+
+    <div class="hearts"></div>
+
+    <div class="layer" style="top:0; transform:translateX(-50%) scale(1)">
+        <span style="--i:0"></span><span style="--i:1"></span>
+        <span style="--i:2"></span><span style="--i:3"></span>
+        <span style="--i:4"></span><span style="--i:5"></span>
+        <span style="--i:6"></span><span style="--i:7"></span>
+    </div>
+
+    <div class="layer" style="top:70px; transform:translateX(-50%) scale(1.3)">
+        <span style="--i:0"></span><span style="--i:1"></span>
+        <span style="--i:2"></span><span style="--i:3"></span>
+        <span style="--i:4"></span><span style="--i:5"></span>
+        <span style="--i:6"></span><span style="--i:7"></span>
+    </div>
+
+    <div class="layer" style="top:150px; transform:translateX(-50%) scale(1.6)">
+        <span style="--i:0"></span><span style="--i:1"></span>
+        <span style="--i:2"></span><span style="--i:3"></span>
+        <span style="--i:4"></span><span style="--i:5"></span>
+        <span style="--i:6"></span><span style="--i:7"></span>
+    </div>
+
+    <div class="trunk"></div>
+</div>
+
+<!-- 🎵 Nhạc -->
+<iframe id="spotifyPlayer"
+src="https://open.spotify.com/embed/search/I%20Miss%20You%20Elijah%20Woods"
+allow="autoplay; encrypted-media"
+style="display:none"></iframe>
+
+<script>
+/* 🎵 Bật nhạc sau chạm */
+let musicStarted = false;
+document.addEventListener("click", () => {
+    if (!musicStarted) {
+        document.getElementById("spotifyPlayer").style.display = "block";
+        document.getElementById("hint").style.display = "none";
+        musicStarted = true;
+    }
+}, { once:true });
+
+/* 🖱️📱 Xoay cây */
+const tree = document.getElementById("tree");
+let drag = false, lastX = 0, rotY = 0;
+
+function start(x){ drag = true; lastX = x; }
+function move(x){
+    if(!drag) return;
+    rotY += (x - lastX) * 0.5;
+    tree.style.transform = `rotateY(${rotY}deg)`;
+    lastX = x;
+}
+function end(){ drag = false; }
+
+document.addEventListener("mousedown", e => start(e.clientX));
+document.addEventListener("mousemove", e => move(e.clientX));
+document.addEventListener("mouseup", end);
+document.addEventListener("touchstart", e => start(e.touches[0].clientX));
+document.addEventListener("touchmove", e => move(e.touches[0].clientX));
+document.addEventListener("touchend", end);
+
+/* ❄️ Tuyết */
+setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "snow";
+    s.innerHTML = "❄";
+    s.style.left = Math.random()*100+"vw";
+    s.style.fontSize = (10+Math.random()*10)+"px";
+    s.style.animationDuration = (5+Math.random()*5)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),10000);
+},200);
+
+/* ❤️ Tim */
+const hearts = document.querySelector(".hearts");
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left = (Math.random()*60-30)+"px";
+    h.style.fontSize = (12+Math.random()*8)+"px";
+    h.style.animationDuration = (3+Math.random()*2)+"s";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},800);
+</script>
+
+</body>
+</html>
